@@ -1,0 +1,25 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}{{ 'Register'|trans }} — {{ 'Freelancer Dashboard'|trans }}{% endblock %}
+
+{% block body %}
+  <h5 class="text-white text-xl font-semibold mb-4">{{ 'Create account'|trans }}</h5>
+  {{ form_start(form, {'attr': {'class': 'space-y-4'}}) }}
+    <div>
+      {{ form_row(form.fullName, {'attr': {'class': 'mt-1 block w-full rounded-md bg-white/5 border border-gray-700 text-white px-3 py-2'}}) }}
+    </div>
+    <div>
+      {{ form_row(form.email, {'attr': {'class': 'mt-1 block w-full rounded-md bg-white/5 border border-gray-700 text-white px-3 py-2'}}) }}
+    </div>
+    <div>
+      {{ form_row(form.password, {'attr': {'class': 'mt-1 block w-full rounded-md bg-white/5 border border-gray-700 text-white px-3 py-2'}}) }}
+    </div>
+    <div>
+      {{ form_row(form.phone, {'attr': {'class': 'mt-1 block w-full rounded-md bg-white/5 border border-gray-700 text-white px-3 py-2'}}) }}
+    </div>
+    <div class="flex items-center justify-between">
+      <a href="{{ path('login') }}" class="text-sm text-white/80">{{ 'Already have an account'|trans }}</a>
+      <button class="bg-violet-500 hover:bg-violet-600 text-white px-4 py-2 rounded">{{ 'Register'|trans }}</button>
+    </div>
+  {{ form_end(form) }}
+{% endblock %}

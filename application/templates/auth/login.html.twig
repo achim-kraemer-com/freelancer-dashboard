@@ -1,0 +1,24 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}{{ 'Login'|trans }} — {{ 'Freelancer Dashboard'|trans }}{% endblock %}
+
+{% block body %}
+  <h5 class="text-white text-xl font-semibold mb-4">{{ 'Sign in'|trans }}</h5>
+  {% if error %}
+    <div class="bg-red-600/80 text-white p-3 rounded mb-4">{{ error }}</div>
+  {% endif %}
+  <form method="post" class="space-y-4">
+    <div>
+      <label class="block text-sm text-white/90">{{ 'Email'|trans }}</label>
+      <input name="email" type="email" class="mt-1 block w-full rounded-md bg-white/5 border border-gray-700 text-white px-3 py-2" required />
+    </div>
+    <div>
+      <label class="block text-sm text-white/90">{{ 'Password'|trans }}</label>
+      <input name="password" type="password" class="mt-1 block w-full rounded-md bg-white/5 border border-gray-700 text-white px-3 py-2" required />
+    </div>
+    <div class="flex items-center justify-between">
+      <a href="{{ path('register') }}" class="text-sm text-white/80">{{ 'Create account'|trans }}</a>
+      <button class="bg-violet-500 hover:bg-violet-600 text-white px-4 py-2 rounded">{{ 'Login'|trans }}</button>
+    </div>
+  </form>
+{% endblock %}

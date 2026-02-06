@@ -1,0 +1,17 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}{{ 'Profile'|trans }} — {{ 'Freelancer Dashboard'|trans }}{% endblock %}
+
+{% block body %}
+  <h5 class="text-white text-xl font-semibold mb-4">{{ 'Welcome, %name%'|trans({'%name%': user.fullName ?: user.email}) }}</h5>
+  <ul class="space-y-2 mb-4">
+    <li class="bg-white/5 rounded p-3"><strong>{{ 'Email'|trans }}:</strong> <span class="ml-2 text-white/90">{{ user.email }}</span></li>
+    <li class="bg-white/5 rounded p-3"><strong>{{ 'Full name'|trans }}:</strong> <span class="ml-2 text-white/90">{{ user.fullName }}</span></li>
+    <li class="bg-white/5 rounded p-3"><strong>{{ 'Phone'|trans }}:</strong> <span class="ml-2 text-white/90">{{ user.phone }}</span></li>
+    <li class="bg-white/5 rounded p-3"><strong>{{ 'Member since'|trans }}:</strong> <span class="ml-2 text-white/90">{{ user.createdAt ? user.createdAt|date('Y-m-d H:i') : '' }}</span></li>
+  </ul>
+  <div class="flex items-center justify-between">
+    <a href="{{ path('root') }}" class="bg-gray-200/10 text-white px-4 py-2 rounded">{{ 'Home'|trans }}</a>
+    <a href="{{ path('logout') }}" class="bg-transparent border border-red-500 text-red-400 px-4 py-2 rounded">{{ 'Logout'|trans }}</a>
+  </div>
+{% endblock %}

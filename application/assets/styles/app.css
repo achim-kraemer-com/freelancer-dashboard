@@ -1,0 +1,22 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Small custom utilities for this project */
+
+/* apply a gradient background similar to previous CSS */
+body {
+  @apply min-h-screen;
+}
+
+/* card auth */
+.card-auth {
+  @apply bg-black/40 border border-white/10 text-white rounded-lg;
+}
+
+/* sidebar customization: these classes complement template structure */
+.sidebar { @apply w-60 flex flex-col; }
+.sidebar .nav-link { @apply text-gray-600 rounded-xl mb-2 px-3 py-2 flex items-center; }
+.sidebar .nav-link.active { @apply bg-violet-500 text-white; }
+.user-card { @apply bg-gray-100/50 rounded p-2 flex items-center; }
+.avatar { @apply bg-violet-500 text-white rounded-full w-10 h-10 flex items-center justify-center; }

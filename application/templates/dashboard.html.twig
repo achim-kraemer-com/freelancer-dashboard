@@ -1,0 +1,14 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Dashboard — Freelancer Dashboard{% endblock %}
+
+{% block body %}
+  <div class="py-4">
+    <h2 class="text-white text-2xl font-bold">{{ 'Welcome back, %name%'|trans({'%name%': user.fullName ?: user.email}) }}</h2>
+    <p class="text-white/80 mt-2">{{ 'This is your dashboard. Add projects, clients, and manage your workflow.'|trans }}</p>
+    <div class="mt-6 flex gap-3">
+      <a href="{{ path('profile') }}" class="bg-white text-violet-700 px-4 py-2 rounded">{{ 'Profile'|trans }}</a>
+      <a href="{{ path('logout') }}" class="border border-white/30 text-white px-4 py-2 rounded">{{ 'Logout'|trans }}</a>
+    </div>
+  </div>
+{% endblock %}

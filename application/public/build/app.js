@@ -1,0 +1,1 @@
+document.addEventListener("DOMContentLoaded",function(){const e=document.querySelector("[data-sidebar-toggle]"),t=document.querySelector(".sidebar");e&&t&&e.addEventListener("click",()=>t.classList.toggle("hidden"))});

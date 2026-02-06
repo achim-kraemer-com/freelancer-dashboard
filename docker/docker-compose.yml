@@ -1,0 +1,38 @@
+version: "3.8"
+
+services:
+  php:
+    build:
+      context: ./php
+      dockerfile: Dockerfile
+    volumes:
+      - ../application:/var/www:delegated
+    working_dir: /var/www
+    depends_on:
+      - db
+    environment:
+      - COMPOSER_ALLOW_SUPERVISED=1
+
+  nginx:
+    image: nginx:1.25
+    ports:
+      - "8000:80"
+    volumes:
+      - ../application:/var/www:ro
+      - ./nginx/default.conf:/etc/nginx/conf.d/default.conf:ro
+    depends_on:
+      - php
+
+  db:
+    image: mysql:8.0
+    environment:
+      MYSQL_ROOT_PASSWORD: rootpass
+      MYSQL_DATABASE: symfony
+      MYSQL_USER: symfony
+      MYSQL_PASSWORD: symfony
+    volumes:
+      - db_data:/var/lib/mysql
+    # Do not publish MySQL on the host to avoid port conflicts; services can reach it by service name `db`.
+
+volumes:
+  db_data: {}

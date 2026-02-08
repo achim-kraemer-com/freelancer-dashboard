@@ -2,8 +2,14 @@
 framework:
     secret: '%env(APP_SECRET)%'
 
+    default_locale: 'en'
+
     # Note that the session will be started ONLY if you read or write from it.
     session: true
+
+    translator:
+        fallbacks: ['en']
+        enabled: true
 
     #esi: true
     #fragments: true

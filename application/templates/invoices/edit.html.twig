@@ -1,0 +1,10 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Edit Invoice — Freelancer Dashboard{% endblock %}
+
+{% block body %}
+  <h2 class="text-white text-2xl font-bold">Edit Invoice</h2>
+  {{ form_start(form) }}
+  {{ form_widget(form) }}
+  {{ form_end(form) }}
+{% endblock %}

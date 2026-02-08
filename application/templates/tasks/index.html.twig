@@ -1,0 +1,33 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Time Entries — Freelancer Dashboard{% endblock %}
+
+{% block body %}
+  <div class="py-4">
+    <div class="flex justify-between items-center">
+      <h2 class="text-white text-2xl font-bold">{{ 'Time Entries'|trans }}</h2>
+      <a href="{{ path('tasks_new') }}" class="bg-white text-violet-700 px-3 py-1 rounded">New</a>
+    </div>
+    <div class="mt-4">
+      <ul class="space-y-2">
+        {% for e in entries %}
+          <li class="bg-white/20 p-3 rounded flex justify-between items-center">
+            <div>
+              <div class="font-semibold text-white">{{ e.project ? e.project.title : '—' }}</div>
+              <div class="text-sm text-white/80">{{ e.description|slice(0,120) }}</div>
+            </div>
+            <div class="flex gap-2">
+              <a href="{{ path('tasks_edit', {id: e.id}) }}" class="text-white/90">Edit</a>
+              <form method="post" action="{{ path('tasks_delete', {id: e.id}) }}" onsubmit="return confirm('Delete?');">
+                <input type="hidden" name="_token" value="{{ csrf_token('delete' ~ e.id) }}">
+                <button class="text-red-300">Delete</button>
+              </form>
+            </div>
+          </li>
+        {% else %}
+          <li class="text-white/80">No entries yet.</li>
+        {% endfor %}
+      </ul>
+    </div>
+  </div>
+{% endblock %}

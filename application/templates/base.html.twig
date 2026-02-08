@@ -10,13 +10,12 @@
   <body>
     {# Header buttons (login/logout) #}
     {% set __uid = app.request.getSession() ? app.request.getSession().get('user_id') : null %}
-    {% if __uid %}
-      <a href="{{ path('dashboard') }}" class="btn btn-outline-light position-fixed top-0 end-0 m-3 me-5">{{ 'Dashboard'|trans }}</a>
-      <a href="{{ path('logout') }}" class="btn btn-light position-fixed top-0 end-0 m-3">{{ 'Logout'|trans }}</a>
-    {% else %}
-      <a href="{{ path('login') }}" class="btn btn-outline-light position-fixed top-0 end-0 m-3">{{ 'Login'|trans }}</a>
-    {% endif %}
-
+    {# top login button intentionally removed; login page shows its own header #}
+    {# Language switcher (top-right) - available on all pages #}
+    {% set __current_locale = app.request.locale ?: (app.request.getSession() ? app.request.getSession().get('_locale') : 'en') %}
+    {# Shared classes for language buttons (keep login + nav consistent) #}
+    {% set __lang_selected = 'bg-violet-500 text-white hover:bg-violet-600' %}
+    {% set __lang_unselected = 'bg-white text-violet-700 hover:bg-violet-50' %}
     {# Left sidebar for all pages except the login route #}
     {% set __route = app.request.attributes.get('_route') %}
     {% if __route != 'login' %}
@@ -31,19 +30,19 @@
               <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M3 3h18v18H3z"/></svg>
               <span>{{ 'Dashboard'|trans }}</span>
             </a>
-            <a href="#" class="flex items-center gap-3 px-3 py-2 rounded-lg text-gray-700">
+            <a href="{{ path('customers') }}" class="flex items-center gap-3 px-3 py-2 rounded-lg {{ (__route == 'customers') ? 'bg-violet-500 text-white' : 'text-gray-700' }}">
               <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M16 11c1.657 0 3-1.567 3-3.5S17.657 4 16 4s-3 1.567-3 3.5S14.343 11 16 11zM8 11c1.657 0 3-1.567 3-3.5S9.657 4 8 4 5 5.567 5 7.5 6.343 11 8 11z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M6 20c0-2 4-3 6-3s6 1 6 3"/></svg>
               <span>{{ 'Customers'|trans }}</span>
             </a>
-            <a href="#" class="flex items-center gap-3 px-3 py-2 rounded-lg text-gray-700">
+            <a href="{{ path('projects') }}" class="flex items-center gap-3 px-3 py-2 rounded-lg {{ (__route == 'projects') ? 'bg-violet-500 text-white' : 'text-gray-700' }}">
               <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/></svg>
               <span>{{ 'Projects'|trans }}</span>
             </a>
-            <a href="#" class="flex items-center gap-3 px-3 py-2 rounded-lg text-gray-700">
+            <a href="{{ path('tasks') }}" class="flex items-center gap-3 px-3 py-2 rounded-lg {{ (__route == 'tasks') ? 'bg-violet-500 text-white' : 'text-gray-700' }}">
               <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/></svg>
               <span>{{ 'Tasks'|trans }}</span>
             </a>
-            <a href="#" class="flex items-center gap-3 px-3 py-2 rounded-lg text-gray-700">
+            <a href="{{ path('invoices') }}" class="flex items-center gap-3 px-3 py-2 rounded-lg {{ (__route == 'invoices') ? 'bg-violet-500 text-white' : 'text-gray-700' }}">
               <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M3 7h18M3 7v11a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V7"/></svg>
               <span>{{ 'Invoices'|trans }}</span>
             </a>
@@ -51,6 +50,15 @@
           <div class="px-3 py-4">
             {% set __name = app.request.getSession() ? app.request.getSession().get('user_fullname') : null %}
             {% set __email = app.request.getSession() ? app.request.getSession().get('user_email') : null %}
+            <div class="flex justify-end mb-4 right">
+            <a href="{{ path('switch_locale', {'locale':'en'}) }}" class="px-3 py-1 rounded {{ __current_locale == 'en' ? __lang_selected : __lang_unselected }}">EN</a>
+          <a href="{{ path('switch_locale', {'locale':'de'}) }}" class="ml-2 px-3 py-1 rounded {{ __current_locale == 'de' ? __lang_selected : __lang_unselected }}">DE</a>
+        </div>
+        {% if __uid %}
+              <div class="mt-4">
+                <a href="{{ path('logout') }}" class="w-full block text-left px-3 py-2 rounded-lg text-gray-700 hover:bg-gray-100">{{ 'Logout'|trans }}</a>
+              </div>
+            {% endif %}
             <div class="bg-white/80 rounded-lg p-3 flex items-center gap-3">
               <div class="avatar bg-violet-500 text-white rounded-full w-10 h-10 flex items-center justify-center">{{ __name ? __name|slice(0,1) : 'U' }}</div>
               <div>
@@ -72,9 +80,13 @@
     {% else %}
       <div class="flex items-center justify-center min-h-screen bg-gradient-to-br from-violet-600 to-indigo-600">
         <div class="max-w-xl w-full px-4">
-          <div class="bg-black/40 border border-white/10 rounded-xl p-6">
-            {{ block('body') }}
-          </div>
+              <div class="flex justify-end mb-4">
+              <a href="{{ path('switch_locale', {'locale':'en'}) }}" class="px-3 py-1 rounded {{ __current_locale == 'en' ? __lang_selected : __lang_unselected }}">EN</a>
+              <a href="{{ path('switch_locale', {'locale':'de'}) }}" class="ml-2 px-3 py-1 rounded {{ __current_locale == 'de' ? __lang_selected : __lang_unselected }}">DE</a>
+            </div>
+            <div class="bg-black/40 border border-white/10 rounded-xl p-6">
+              {{ block('body') }}
+            </div>
         </div>
       </div>
     {% endif %}

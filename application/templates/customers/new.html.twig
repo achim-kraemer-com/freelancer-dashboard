@@ -1,0 +1,10 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}New Customer — Freelancer Dashboard{% endblock %}
+
+{% block body %}
+  <h2 class="text-white text-2xl font-bold">New Customer</h2>
+  {{ form_start(form) }}
+  {{ form_widget(form) }}
+  {{ form_end(form) }}
+{% endblock %}

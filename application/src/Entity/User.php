@@ -3,6 +3,9 @@
 namespace App\Entity;
 
 use Doctrine\ORM\Mapping as ORM;
+use Doctrine\Common\Collections\ArrayCollection;
+use Doctrine\Common\Collections\Collection;
+use App\Entity\Customer;
 
 #[ORM\Entity]
 #[ORM\Table(name: 'users')]
@@ -28,6 +31,12 @@ class User
     #[ORM\Column(type: 'datetime')]
     private \DateTimeInterface $createdAt;
 
+    /**
+     * @var Collection<int, Customer>
+     */
+    #[ORM\OneToMany(mappedBy: 'user', targetEntity: Customer::class, cascade: ['persist','remove'])]
+    private Collection $customers;
+
     public function getId(): ?int { return $this->id; }
     public function getEmail(): string { return $this->email; }
     public function setEmail(string $email): self { $this->email = $email; return $this; }
@@ -39,4 +48,35 @@ class User
     public function setPhone(?string $phone): self { $this->phone = $phone; return $this; }
     public function getCreatedAt(): \DateTimeInterface { return $this->createdAt; }
     public function setCreatedAt(\DateTimeInterface $createdAt): self { $this->createdAt = $createdAt; return $this; }
+
+    /** @return Collection<int, Customer> */
+    public function getCustomers(): Collection
+    {
+        return $this->customers;
+    }
+
+    public function addCustomer(Customer $customer): self
+    {
+        if (!$this->customers->contains($customer)) {
+            $this->customers->add($customer);
+            $customer->setUser($this);
+        }
+        return $this;
+    }
+
+    public function removeCustomer(Customer $customer): self
+    {
+        if ($this->customers->removeElement($customer)) {
+            if ($customer->getUser() === $this) {
+                $customer->setUser(null);
+            }
+        }
+        return $this;
+    }
+
+    public function __construct()
+    {
+        $this->customers = new ArrayCollection();
+        $this->createdAt = new \DateTimeImmutable();
+    }
 }

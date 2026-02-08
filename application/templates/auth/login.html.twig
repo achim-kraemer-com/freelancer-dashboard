@@ -3,6 +3,10 @@
 {% block title %}{{ 'Login'|trans }} — {{ 'Freelancer Dashboard'|trans }}{% endblock %}
 
 {% block body %}
+  <div class="text-center mb-6">
+    <div class="text-4xl">⚡</div>
+    <div class="text-lg font-semibold text-white mt-2">FreelancePro</div>
+  </div>
   <h5 class="text-white text-xl font-semibold mb-4">{{ 'Sign in'|trans }}</h5>
   {% if error %}
     <div class="bg-red-600/80 text-white p-3 rounded mb-4">{{ error }}</div>

@@ -1,0 +1,12 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Customer — Freelancer Dashboard{% endblock %}
+
+{% block body %}
+  <h2 class="text-white text-2xl font-bold">{{ customer.companyName ?: (customer.firstname ~ ' ' ~ customer.lastname) }}</h2>
+  <div class="mt-2 text-white/80">
+    <div>{{ customer.email }}</div>
+    <div>{{ customer.phone }}</div>
+    <div>{{ customer.street }} {{ customer.housenumber }}, {{ customer.plz }} {{ customer.city }}</div>
+  </div>
+{% endblock %}

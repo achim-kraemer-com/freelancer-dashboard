@@ -1,0 +1,20 @@
+{# Custom form theme to standardize input styles across the app #}
+{% block form_widget_simple -%}
+    {%- set type = type|default('text') -%}
+    {%- set classes = (attr.class|default('')) ~ ' mt-1 block w-full rounded-md bg-white/5 border border-gray-700 text-white px-3 py-2' -%}
+    {%- set attr = attr|merge({'class': classes}) -%}
+    <input type="{{ type }}" {{ block('widget_attributes') }}{% if value is not empty %} value="{{ value }}"{% endif %} />
+{%- endblock form_widget_simple %}
+
+{% block textarea_widget -%}
+    {%- set classes = (attr.class|default('')) ~ ' mt-1 block w-full rounded-md bg-white/5 border border-gray-700 text-white px-3 py-2' -%}
+    {%- set attr = attr|merge({'class': classes}) -%}
+    <textarea {{ block('widget_attributes') }}>{{ value }}</textarea>
+{%- endblock textarea_widget %}
+
+{% block choice_widget_collapsed -%}
+    {# keep default rendering but add small styling to select by merging class then delegating to parent #}
+    {%- set classes = (attr.class|default('')) ~ ' mt-1 block w-full rounded-md bg-white/5 border border-gray-700 text-white px-3 py-2' -%}
+    {%- set attr = attr|merge({'class': classes}) -%}
+    {{ parent() }}
+{%- endblock choice_widget_collapsed %}

@@ -1,0 +1,27 @@
+# config/packages/security.yaml
+security:
+    password_hashers:
+        Symfony\Component\Security\Core\User\PasswordAuthenticatedUserInterface: 'auto'
+        App\Entity\User:
+            algorithm: auto
+
+    providers:
+        app_user_provider:
+            entity:
+                class: App\Entity\User
+                property: email
+
+    firewalls:
+        dev:
+            pattern: ^/(_(profiler|wdt)|css|images|js)/
+            security: false
+        main:
+            lazy: true
+            provider: app_user_provider
+
+    # Easy way to control access for entire sections of your web site.
+    # The "roles" are automatically assigned to all users on login.
+    #
+    # access_control:
+    #     - { path: ^/admin, roles: ROLE_ADMIN }
+    #     - { path: ^/profile, roles: ROLE_USER }

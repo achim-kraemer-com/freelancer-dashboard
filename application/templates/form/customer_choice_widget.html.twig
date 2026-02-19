@@ -1,0 +1,48 @@
+{% use 'form_div_layout.html.twig' %}
+
+{% block entity_widget %}
+    <div {{ block('widget_container_attributes') }}>
+        {% for child in form %}
+            {{ form_widget(child) }}
+            {{ form_label(child) }}
+        {% endfor %}
+    </div>
+{% endblock %}
+
+{% block _invoice_customer_widget %}
+    {# This is the block that will render the custom customer choices #}
+    <div {{ block('widget_container_attributes') }} class="flex flex-wrap gap-4">
+        {% for choice in form %}
+            <label class="block cursor-pointer border rounded-lg p-4
+                          {% if choice.vars.checked %}
+                              border-violet-500 bg-violet-50 text-violet-700 shadow-lg
+                          {% else %}
+                              border-gray-300 bg-white text-gray-800 hover:border-violet-400 hover:bg-violet-50
+                          {% endif %}">
+                <input type="radio"
+                       name="{{ choice.vars.full_name }}"
+                       value="{{ choice.vars.value }}"
+                       {% if choice.vars.checked %}checked="checked"{% endif %}
+                       class="sr-only" {# Hide the radio button visually but keep it accessible #}
+                >
+                <div class="flex items-center justify-between">
+                    <span class="font-bold text-lg">{{ choice.data.firstname|first ~ choice.data.lastname|first }}</span> {# Abbreviation #}
+                    {% if choice.data.isActive %}
+                        <span class="inline-flex items-center rounded-full bg-green-100 px-2 py-0.5 text-xs font-medium text-green-800">Active</span>
+                    {% else %}
+                        <span class="inline-flex items-center rounded-full bg-red-100 px-2 py-0.5 text-xs font-medium text-red-800">Inactive</span>
+                    {% endif %}
+                </div>
+                {% if choice.data.companyName %}
+                    <p class="text-sm text-gray-500">{{ choice.data.companyName }}</p>
+                {% endif %}
+                <p class="text-sm text-gray-500">{{ choice.data.email }}</p>
+                <p class="text-sm text-gray-500">{{ choice.data.phone }}</p>
+                {# Assuming 'address' is a property of Customer entity #}
+                {% if choice.data.address %}
+                    <p class="text-sm text-gray-500">{{ choice.data.address }}</p>
+                {% endif %}
+            </label>
+        {% endfor %}
+    </div>
+{% endblock %}

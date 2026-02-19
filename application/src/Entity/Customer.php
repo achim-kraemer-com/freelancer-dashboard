@@ -94,6 +94,9 @@ class Customer
     #[ORM\OneToMany(mappedBy: 'customer', targetEntity: Invoice::class, cascade: ['remove'])]
     private Collection $invoices;
 
+    #[ORM\Column]
+    private ?bool $active = null;
+
     public function __construct()
     {
         $this->projects = new ArrayCollection();
@@ -148,6 +151,18 @@ class Customer
     public function getFax(): ?string { return $this->fax; }
     public function setFax(?string $v): self { $this->fax = $v; return $this; }
 
+    public function getAddress(): ?string
+    {
+        $addressParts = [];
+        if ($this->street) {
+            $addressParts[] = $this->street . ($this->housenumber ? ' ' . $this->housenumber : '');
+        }
+        if ($this->plz || $this->city) {
+            $addressParts[] = trim(($this->plz ?: '') . ' ' . ($this->city ?: ''));
+        }
+        return implode(', ', $addressParts) ?: null;
+    }
+
     public function getUser(): ?User { return $this->user; }
     public function setUser(?User $u): self { $this->user = $u; return $this; }
 
@@ -156,4 +171,21 @@ class Customer
 
     /** @return Collection<int, Invoice> */
     public function getInvoices(): Collection { return $this->invoices; }
+
+    public function setActive(bool $active): static
+    {
+        $this->active = $active;
+
+        return $this;
+    }
+
+    public function getName()
+    {
+        return $this->firstname.' '.$this->lastname;
+    }
+
+    public function getLocation()
+    {
+        return $this->street.' '.$this->housenumber.', '.$this->plz.' '.$this->city;
+    }
 }

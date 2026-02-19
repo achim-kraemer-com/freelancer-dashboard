@@ -1,0 +1,7 @@
+{% set isDev = app.environment == 'dev' %}
+
+{% if isDev %}
+
+{% else %}
+    {{ vite_asset('app.js') }}
+{% endif %}

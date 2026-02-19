@@ -1,6 +1,7 @@
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
+@import "_color.css";
 
 /* Small custom utilities for this project */
 
@@ -14,8 +15,13 @@ body {
   @apply bg-black/40 border border-white/10 text-white rounded-lg;
 }
 
+.bg-primary {
+    background-color: var(--primary);
+}
+
 /* sidebar customization: these classes complement template structure */
 .sidebar { @apply w-60 flex flex-col; }
+.sidebar nav a:hover { background-color: #fae6cd !important; color: #1f2937 !important; }
 .sidebar .nav-link { @apply text-gray-600 rounded-xl mb-2 px-3 py-2 flex items-center; }
 .sidebar .nav-link.active { @apply bg-violet-500 text-white; }
 .user-card { @apply bg-gray-100/50 rounded p-2 flex items-center; }

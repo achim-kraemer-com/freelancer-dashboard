@@ -1,6 +1,0 @@
-vendor
-node_modules
-var
-.env
-.git
-.DS_Store

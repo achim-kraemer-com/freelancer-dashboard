@@ -17,11 +17,11 @@
               <div class="text-sm text-white/80">{{ p.description|slice(0,120) }}</div>
             </div>
             <div class="flex gap-2">
-              <a href="{{ path('projects_show', {id: p.id}) }}" class="text-white/90">Show</a>
-              <a href="{{ path('projects_edit', {id: p.id}) }}" class="text-white/90">Edit</a>
+              <a href="{{ path('projects_show', {id: p.id}) }}" class="bg-gray-700 hover:bg-gray-600 text-white px-4 py-2 rounded">Show</a>
+              <a href="{{ path('projects_edit', {id: p.id}) }}" class="bg-violet-500 hover:bg-violet-600 text-white px-4 py-2 rounded">Edit</a>
               <form method="post" action="{{ path('projects_delete', {id: p.id}) }}" onsubmit="return confirm('Delete?');">
                 <input type="hidden" name="_token" value="{{ csrf_token('delete' ~ p.id) }}">
-                <button class="text-red-300">Delete</button>
+                <button class="bg-red-500 hover:bg-red-600 text-white px-4 py-2 rounded">Delete</button>
               </form>
             </div>
           </li>

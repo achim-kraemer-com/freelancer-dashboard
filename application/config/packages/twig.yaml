@@ -1,6 +1,6 @@
 twig:
     file_name_pattern: '*.twig'
-    form_themes: ['form/form_fields.html.twig']
+    form_themes: ['form/form_fields.html.twig', 'form/customer_choice_widget.html.twig']
 
 when@test:
     twig:

@@ -19,6 +19,10 @@ class Project
     #[ORM\JoinColumn(nullable: false, onDelete: 'CASCADE')]
     private ?Customer $customer = null;
 
+    #[ORM\ManyToOne(targetEntity: User::class, inversedBy: 'projects')]
+    #[ORM\JoinColumn(nullable: false, onDelete: 'CASCADE')]
+    private ?User $user = null;
+
     #[ORM\Column(type: 'string', length: 255, nullable: true)]
     private ?string $title = null;
 
@@ -42,6 +46,8 @@ class Project
     public function getId(): ?int { return $this->id; }
     public function getCustomer(): ?Customer { return $this->customer; }
     public function setCustomer(?Customer $c): self { $this->customer = $c; return $this; }
+    public function getUser(): ?User { return $this->user; }
+    public function setUser(?User $u): self { $this->user = $u; return $this; }
     public function getTitle(): ?string { return $this->title; }
     public function setTitle(?string $v): self { $this->title = $v; return $this; }
     public function getDescription(): ?string { return $this->description; }

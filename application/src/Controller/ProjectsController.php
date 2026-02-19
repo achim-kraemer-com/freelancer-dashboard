@@ -26,14 +26,25 @@ class ProjectsController extends AbstractController
         if (!$user) {
             return $this->redirectToRoute('login');
         }
-        $projects = $doctrine->getRepository(Project::class)->findBy(['customer' => null]);
+        $projects = $doctrine->getRepository(Project::class)->findBy(['user' => $user->getId()]);
         return $this->render('projects/index.html.twig', ['user' => $user, 'projects' => $projects]);
     }
 
     #[Route('/projects/new', name: 'projects_new')]
-    public function new(Request $request, EntityManagerInterface $em): Response
+    public function new(Request $request, EntityManagerInterface $em, ManagerRegistry $doctrine): Response
     {
+        $session = $request->getSession();
+        $id = $session->get('user_id');
+        if (!$id) {
+            return $this->redirectToRoute('login');
+        }
+        $user = $doctrine->getRepository(\App\Entity\User::class)->find($id);
+        if (!$user) {
+            return $this->redirectToRoute('login');
+        }
+
         $project = new Project();
+        $project->setUser($user); // Assign the current user
         $form = $this->createForm(ProjectType::class, $project);
         $form->handleRequest($request);
         if ($form->isSubmitted() && $form->isValid()) {

@@ -19,7 +19,15 @@ class InvoiceType extends AbstractType
     public function buildForm(FormBuilderInterface $builder, array $options)
     {
         $builder
-            ->add('customer', EntityType::class, ['class' => Customer::class, 'choice_label' => 'companyName'])
+            ->add('customer', EntityType::class, [
+                'class' => Customer::class,
+                'choice_label' => function (?Customer $customer) {
+                    return $customer ? null : '';
+                },
+                'expanded' => true,
+                'multiple' => false,
+                'required' => true, // Assuming a customer must be selected
+            ])
             ->add('invoiceDate', DateType::class, ['widget' => 'single_text', 'required' => false])
             ->add('totalAmount', MoneyType::class, ['currency' => 'EUR'])
             ->add('status', TextType::class, ['required' => false])
